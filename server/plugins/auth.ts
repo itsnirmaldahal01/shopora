@@ -3,12 +3,11 @@ import { createAuthPlugin } from "@agent-native/core/server";
 // Email/password auth with optional Google OAuth (enabled automatically when
 // GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set). Facebook is enabled
 // when its client credentials are configured in the deployment environment.
+const facebookClientId = process.env.FACEBOOK_CLIENT_ID; // guard:allow-env-credential — shared Facebook OAuth app configuration.
+const facebookClientSecret = process.env.FACEBOOK_CLIENT_SECRET; // guard:allow-env-credential — shared Facebook OAuth app configuration.
 const facebookCredentials =
-  process.env.FACEBOOK_CLIENT_ID && process.env.FACEBOOK_CLIENT_SECRET
-    ? {
-        clientId: process.env.FACEBOOK_CLIENT_ID,
-        clientSecret: process.env.FACEBOOK_CLIENT_SECRET,
-      }
+  facebookClientId && facebookClientSecret
+    ? { clientId: facebookClientId, clientSecret: facebookClientSecret }
     : undefined;
 
 export default createAuthPlugin({

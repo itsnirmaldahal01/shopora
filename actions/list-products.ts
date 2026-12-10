@@ -21,6 +21,8 @@ export default defineAction({
       .describe("Only featured products"),
   }),
   http: { method: "GET" },
+  readOnly: true,
+  requiresAuth: false,
   run: async ({ category, search, featured }) => {
     const conds = [];
     if (category) conds.push(eq(schema.products.category, category));
