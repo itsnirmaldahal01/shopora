@@ -1,16 +1,12 @@
-import { APP_TITLE } from "@/lib/app-config";
+import Shopora from "@/components/Shopora";
 
 export function meta() {
   return [
-    { title: APP_TITLE },
-    { name: "description", content: `${APP_TITLE} app canvas` },
+    { title: "Shopora | Good finds for everyday life" },
+    { name: "description", content: "Thoughtful finds, delivered across Nepal." },
   ];
 }
 
 export default function HomeRoute() {
-  return (
-    <div className="flex h-full min-h-0 flex-1 items-center justify-center bg-background">
-      <p className="text-sm text-muted-foreground">Your app here</p>
-    </div>
-  );
+  return <Shopora />;
 }

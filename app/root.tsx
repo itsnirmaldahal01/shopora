@@ -4,10 +4,11 @@ import { createAgentNativeQueryClient } from "@agent-native/core/client/create-q
 import { getLocaleInitScript, useT } from "@agent-native/core/client/i18n";
 import { getThemeInitScript } from "@agent-native/core/client/theme";
 import { useDbSync } from "@agent-native/core/client/use-db-sync";
+import { ClientOnly } from "@agent-native/toolkit/app/shared";
 import { AppProviders } from "@agent-native/toolkit/app/providers";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from "react-router";
 import type { LinksFunction } from "react-router";
 
 import { Layout as AppLayout } from "@/components/layout/Layout";
@@ -79,12 +80,16 @@ function DbSyncSetup() {
   return null;
 }
 
+const PUBLIC_PATHS = ["/", "/shop", "/wishlist", "/cart", "/checkout", "/signin", "/join", "/forgot-password", "/account", "/about", "/contact"];
+
 export default function Root() {
   const [queryClient] = useState(() => createAgentNativeQueryClient());
+  const { pathname } = useLocation();
+  const isPublicPath = PUBLIC_PATHS.includes(pathname) || pathname.startsWith("/product/");
   return (
     <AppToolkitProvider>
-      <AppProviders queryClient={queryClient} i18n={{ catalog: i18nCatalog }}>
-        <DbSyncSetup />
+      <AppProviders queryClient={queryClient} i18n={{ catalog: i18nCatalog }} isPublicPath={isPublicPath}>
+        <ClientOnly><DbSyncSetup /></ClientOnly>
         <AppLayout>
           <Outlet />
         </AppLayout>
