@@ -22,7 +22,7 @@ export default defineAction({
       .min(1)
       .max(300)
       .describe("Street/ward address"),
-    city: z.string().trim().min(1).max(100).describe("City, e.g. Kathmandu"),
+    city: z.string().trim().min(1).max(100).describe("City, e.g. Jhapa"),
     paymentMethod: z
       .enum(["cash_on_delivery", "demo_card", "demo_esewa", "demo_khalti"])
       .default("cash_on_delivery")
